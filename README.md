@@ -19,7 +19,7 @@ Penerapan custom domain menggunakan html seperti ini
     <!-- PROTEKSI SEO: Mencegah Google mengindeks halaman rahasia ini -->
     <meta name="robots" content="noindex, nofollow">
 
-    <title>ASA Property - Internal SEO Hub</title>
+    <title>Internal SEO Hub</title>
 
     <style>
         /* Reset CSS agar frame menutupi 100% layar tanpa celah */
