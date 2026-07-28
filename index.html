@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Mencegah diindeks Google untuk halaman internal ini -->
+    <meta name="robots" content="noindex, nofollow">
+    <title>ASA Property Bali - Management SEO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+        .login-gradient { background: linear-gradient(135deg, #065f46 0%, #0d9488 100%); }
+        .glass-effect { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        .tab-active { border-bottom: 2px solid #059669; color: #059669; font-weight: 700; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade { animation: fadeIn 0.4s ease-out forwards; }
+        
+        /* CSS KHUSUS MOBILE: Menyembunyikan Scrollbar tapi tetap bisa digeser */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- LAYER 1: LOGIN -->
+    <div id="authLayer" class="fixed inset-0 z-[100] login-gradient flex items-center justify-center p-4 transition-opacity duration-300">
+        <div class="glass-effect w-full max-w-md rounded-3xl shadow-2xl overflow-hidden animate-fade p-6 sm:p-8">
+            <div class="text-center mb-6 sm:mb-8">
+                <img src="https://lh3.googleusercontent.com/d/1s1wRFckGi3qYhQiNi3KDrew_5w91GZ0p" 
+                     onerror="this.onerror=null; this.src='https://placehold.co/80x80/065f46/ffffff?text=ASA';" 
+                     alt="Logo ASA Property Bali" 
+                     class="h-14 w-14 sm:h-16 sm:w-16 mx-auto object-contain bg-white rounded-2xl p-2 shadow-md mb-4">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-800">ASA Property Bali</h2>
+                <p class="text-slate-500 text-[11px] sm:text-xs">Sistem Informasi SEO & Manajemen Tautan</p>
+            </div>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4 sm:space-y-5">
+                <div>
+                    <label class="block text-[11px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5 sm:mb-2">Username Admin</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fa-solid fa-user"></i></span>
+                        <input type="text" id="username" required class="w-full pl-10 pr-4 py-2.5 sm:py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition text-sm" placeholder="Username Anda">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5 sm:mb-2">Password</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fa-solid fa-lock"></i></span>
+                        <input type="password" id="password" required class="w-full pl-10 pr-10 py-2.5 sm:py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition text-sm" placeholder="••••••••">
+                        <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-emerald-600"><i id="passIcon" class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+                <div id="loginError" class="hidden text-rose-600 text-xs font-semibold bg-rose-50 p-3 rounded-lg border border-rose-100 italic">
+                    <i class="fa-solid fa-circle-exclamation mr-1"></i> Username atau Password salah!
+                </div>
+                <button type="submit" id="btnLoginSubmit" class="w-full py-2.5 sm:py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl shadow-lg transition-all transform active:scale-95 flex items-center justify-center gap-2 text-sm sm:text-base">
+                    <span id="btnSubmitText">Masuk Ke Sistem</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- LAYER 2: DASHBOARD UTAMA -->
+    <div id="mainApp" class="hidden flex-grow flex flex-col">
+        <!-- HEADER (MOBILE RESPONSIVE) -->
+        <header class="bg-gradient-to-r from-emerald-800 to-teal-700 text-white shadow-md sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between">
+                <div class="flex items-center space-x-2.5 sm:space-x-3">
+                    <img src="https://lh3.googleusercontent.com/d/1s1wRFckGi3qYhQiNi3KDrew_5w91GZ0p" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/40x40/065f46/ffffff?text=ASA';" 
+                         class="h-8 w-8 sm:h-10 sm:w-10 object-contain bg-white rounded-lg p-1 shadow-sm">
+                    <div>
+                        <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">ASA Property</h1>
+                        <p class="text-[9px] sm:text-[11px] text-emerald-200 hidden sm:block">SEO & Backlink Hub Management</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <!-- Text displayUserName dibuang untuk mencegah crash -->
+                    <button onclick="handleLogout()" title="Keluar dari Sistem" class="h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center bg-rose-900/40 text-rose-200 rounded-xl hover:bg-rose-800 hover:text-white transition shadow-sm border border-rose-700/30">
+                        <i class="fa-solid fa-power-off text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTENT WRAPPER -->
+        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col relative overflow-hidden">
+            
+            <!-- TOAST NOTIFICATION -->
+            <div id="toastNotification" class="fixed bottom-6 right-0 left-0 mx-4 sm:mx-0 sm:left-auto sm:right-6 z-[100] transform translate-y-20 opacity-0 transition-all duration-300 hidden">
+                <div id="toastContent" class="flex items-center gap-3 bg-emerald-600 text-white px-5 py-3 rounded-xl shadow-xl justify-center sm:justify-start">
+                    <i id="toastIcon" class="fa-solid fa-circle-check text-xl"></i>
+                    <span id="toastMessage" class="font-medium text-sm">Berhasil!</span>
+                </div>
+            </div>
+
+            <!-- FILTER BAR -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 mb-4 sm:mb-6 flex flex-col md:flex-row gap-3 sm:gap-4 items-end">
+                <div class="w-full md:flex-grow">
+                    <label class="block text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Cari Keyword / Artikel</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <input type="text" id="globalSearch" oninput="applyFilters()" placeholder="Ketik kata kunci..." class="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                    </div>
+                </div>
+                <button onclick="clearFilters()" class="w-full md:w-auto px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-sm font-semibold transition whitespace-nowrap"><i class="fa-solid fa-filter-circle-xmark"></i> Reset</button>
+            </div>
+
+            <!-- NAVIGATION TABS (SWIPEABLE DI MOBILE) -->
+            <div class="border-b border-slate-200 mb-4 sm:mb-6 flex overflow-x-auto hide-scrollbar gap-2 pb-1">
+                <button onclick="switchTab('internal')" id="tab-internal" class="whitespace-nowrap flex-shrink-0 px-3 sm:px-4 py-2 font-semibold text-xs sm:text-sm border-b-2 border-emerald-600 text-emerald-700 transition"><i class="fa-solid fa-newspaper mr-1.5"></i> 1. Artikel Internal ASA</button>
+                <button onclick="switchTab('outbound')" id="tab-outbound" class="whitespace-nowrap flex-shrink-0 px-3 sm:px-4 py-2 font-semibold text-xs sm:text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition"><i class="fa-solid fa-right-from-bracket mr-1.5"></i> 2. Backlink Keluar</button>
+                <button onclick="switchTab('inbound')" id="tab-inbound" class="whitespace-nowrap flex-shrink-0 px-3 sm:px-4 py-2 font-semibold text-xs sm:text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition"><i class="fa-solid fa-right-to-bracket mr-1.5"></i> 3. Backlink Masuk</button>
+                <button onclick="switchTab('anchor')" id="tab-anchor" class="whitespace-nowrap flex-shrink-0 px-3 sm:px-4 py-2 font-semibold text-xs sm:text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition"><i class="fa-solid fa-key mr-1.5"></i> 4. Anchor (Luar)</button>
+                <button onclick="switchTab('intlink')" id="tab-intlink" class="whitespace-nowrap flex-shrink-0 px-3 sm:px-4 py-2 font-semibold text-xs sm:text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition"><i class="fa-solid fa-link mr-1.5"></i> 5. Internal Link</button>
+                <button onclick="switchTab('anchorint')" id="tab-anchorint" class="whitespace-nowrap flex-shrink-0 px-3 sm:px-4 py-2 font-semibold text-xs sm:text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition"><i class="fa-solid fa-bullseye mr-1.5"></i> 6. Anchor (Dalam)</button>
+                <button onclick="switchTab('cross')" id="tab-cross" class="whitespace-nowrap flex-shrink-0 px-3 sm:px-4 py-2 font-semibold text-xs sm:text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition"><i class="fa-solid fa-satellite-dish mr-1.5"></i> 7. Sinkronisasi Sinyal</button>
+            </div>
+
+            <!-- LOADING & ERROR OVERLAY -->
+            <div id="loading" class="py-12 text-center text-emerald-700 font-medium"><i class="fa-solid fa-spinner animate-spin text-4xl mb-3 block"></i> Memproses data dengan Google Sheets...</div>
+            
+            <div id="errorPanel" class="hidden py-8 px-4 bg-rose-50 border border-rose-200 rounded-xl mb-6 text-center shadow-sm">
+                <i class="fa-solid fa-triangle-exclamation text-rose-500 text-4xl mb-3 block"></i>
+                <h3 class="text-rose-800 font-bold text-lg mb-2">Terjadi Kesalahan Koneksi</h3>
+                <p id="errorMessageText" class="text-rose-600 text-sm mb-4">Detail error akan muncul di sini.</p>
+                <button onclick="fetchDataFromGAS()" class="bg-rose-600 hover:bg-rose-700 text-white px-5 py-2 rounded-xl text-sm font-semibold transition">Coba Hubungkan Kembali</button>
+            </div>
+
+            <!-- TAB CONTENT CONTAINER -->
+            <div id="tabContent" class="hidden flex-grow flex flex-col max-w-full">
+                
+                <!-- PANEL 1: INTERNAL -->
+                <div id="panel-internal" class="panel-section hidden max-w-full">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-3">
+                        <h3 class="font-bold text-slate-800 text-lg">Daftar Artikel Internal</h3>
+                        <button onclick="openModal('Artikel_Internal')" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 sm:py-1.5 text-sm sm:text-xs font-bold rounded-xl shadow-sm transition"><i class="fa-solid fa-plus mr-1.5"></i> Tambah Artikel</button>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-100 overflow-x-auto hide-scrollbar w-full relative">
+                        <table class="w-full text-left border-collapse text-sm min-w-[800px]">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-100 font-bold text-slate-500 text-[10px] sm:text-xs uppercase whitespace-nowrap">
+                                    <th class="p-3 sm:p-4">Tanggal</th>
+                                    <th class="p-3 sm:p-4">Judul Artikel</th>
+                                    <th class="p-3 sm:p-4">Keyword Utama</th>
+                                    <th class="p-3 sm:p-4">URL Halaman</th>
+                                    <th class="p-3 sm:p-4">Status</th>
+                                    <th class="p-3 sm:p-4 text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="body-internal" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PANEL 2: OUTBOUND -->
+                <div id="panel-outbound" class="panel-section hidden max-w-full">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-3">
+                        <h3 class="font-bold text-slate-800 text-lg">Backlink Keluar</h3>
+                        <button onclick="openModal('Backlink_Outbound')" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 sm:py-1.5 text-sm sm:text-xs font-bold rounded-xl shadow-sm transition"><i class="fa-solid fa-plus mr-1.5"></i> Tambah Link Keluar</button>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-100 overflow-x-auto hide-scrollbar w-full">
+                        <table class="w-full text-left border-collapse text-sm min-w-[800px]">
+                            <thead><tr class="bg-slate-50 border-b border-slate-100 font-bold text-slate-500 text-[10px] sm:text-xs uppercase whitespace-nowrap"><th class="p-3 sm:p-4">Tanggal</th><th class="p-3 sm:p-4">URL ASA</th><th class="p-3 sm:p-4">URL Target Eksternal</th><th class="p-3 sm:p-4">Anchor Text</th><th class="p-3 sm:p-4">Tipe</th><th class="p-3 sm:p-4 text-right">Aksi</th></tr></thead>
+                            <tbody id="body-outbound" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PANEL 3: INBOUND -->
+                <div id="panel-inbound" class="panel-section hidden max-w-full">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-3">
+                        <h3 class="font-bold text-slate-800 text-lg">Backlink Masuk</h3>
+                        <button onclick="openModal('Backlink_Inbound')" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 sm:py-1.5 text-sm sm:text-xs font-bold rounded-xl shadow-sm transition"><i class="fa-solid fa-plus mr-1.5"></i> Tambah Link Masuk</button>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-100 overflow-x-auto hide-scrollbar w-full">
+                        <table class="w-full text-left border-collapse text-sm min-w-[900px]">
+                            <thead><tr class="bg-slate-50 border-b border-slate-100 font-bold text-slate-500 text-[10px] sm:text-xs uppercase whitespace-nowrap"><th class="p-3 sm:p-4">Tanggal</th><th class="p-3 sm:p-4">Sumber Eksternal</th><th class="p-3 sm:p-4">Target ASA</th><th class="p-3 sm:p-4">Anchor Text</th><th class="p-3 sm:p-4 text-center">DA</th><th class="p-3 sm:p-4 text-center">PA</th><th class="p-3 sm:p-4 text-center">Spam</th><th class="p-3 sm:p-4">Status</th><th class="p-3 sm:p-4 text-right">Aksi</th></tr></thead>
+                            <tbody id="body-inbound" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PANEL 4: ANCHOR -->
+                <div id="panel-anchor" class="panel-section hidden max-w-full">
+                    <div class="mb-4"><h3 class="font-bold text-slate-800 text-lg">Analisis Anchor Text (Luar)</h3></div>
+                    <div class="bg-white rounded-2xl border border-slate-100 overflow-x-auto hide-scrollbar w-full">
+                        <table class="w-full text-left border-collapse text-sm min-w-[700px]">
+                            <thead><tr class="bg-slate-50 border-b border-slate-100 font-bold text-slate-500 text-[10px] sm:text-xs uppercase whitespace-nowrap"><th class="p-3 sm:p-4">Teks Jangkar (Anchor Text)</th><th class="p-3 sm:p-4 text-center">Total Penggunaan</th><th class="p-3 sm:p-4 text-center">Link Aktif</th><th class="p-3 sm:p-4 text-center">Variasi Target</th><th class="p-3 sm:p-4 text-center">Status Alert</th></tr></thead>
+                            <tbody id="body-anchor" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PANEL 5: INTERNAL LINK -->
+                <div id="panel-intlink" class="panel-section hidden max-w-full">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+                        <h3 class="font-bold text-slate-800 text-lg">Database Internal Link</h3>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-100 overflow-x-auto hide-scrollbar w-full">
+                        <table class="w-full text-left border-collapse text-sm min-w-[700px]">
+                            <thead><tr class="bg-slate-50 border-b border-slate-100 font-bold text-slate-500 text-[10px] sm:text-xs uppercase whitespace-nowrap"><th class="p-3 sm:p-4">Tanggal Input</th><th class="p-3 sm:p-4">URL Artikel Asal</th><th class="p-3 sm:p-4">Halaman Tujuan</th><th class="p-3 sm:p-4">Anchor Text</th><th class="p-3 sm:p-4 text-right">Aksi</th></tr></thead>
+                            <tbody id="body-intlink" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PANEL 6: ANCHOR INTERNAL -->
+                <div id="panel-anchorint" class="panel-section hidden max-w-full">
+                    <div class="mb-4"><h3 class="font-bold text-slate-800 text-lg">Radar Kanibal (Internal)</h3></div>
+                    <div class="bg-white rounded-2xl border border-slate-100 overflow-x-auto hide-scrollbar w-full">
+                        <table class="w-full text-left border-collapse text-sm min-w-[600px]">
+                            <thead><tr class="bg-slate-50 border-b border-slate-100 font-bold text-slate-500 text-[10px] sm:text-xs uppercase whitespace-nowrap"><th class="p-3 sm:p-4">Teks Jangkar (Anchor Text)</th><th class="p-3 sm:p-4 text-center">Total Penggunaan</th><th class="p-3 sm:p-4 text-center">Variasi Target Internal</th><th class="p-3 sm:p-4 text-center">Status Alert</th></tr></thead>
+                            <tbody id="body-anchorint" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PANEL 7: CROSS RADAR (Sinyal Ganda) -->
+                <div id="panel-cross" class="panel-section hidden max-w-full">
+                    <div class="mb-4 flex gap-3 items-center">
+                        <h3 class="font-bold text-slate-800 text-lg">Radar Sinkronisasi (Sinyal Ganda)</h3>
+                        <span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-1 rounded-md font-bold border border-amber-200"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Deteksi Konflik Eksternal vs Internal</span>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-100 overflow-x-auto hide-scrollbar w-full">
+                        <table class="w-full text-left border-collapse text-sm min-w-[800px]">
+                            <thead><tr class="bg-slate-50 border-b border-slate-100 font-bold text-slate-500 text-[10px] sm:text-xs uppercase whitespace-nowrap"><th class="p-3 sm:p-4">Teks Jangkar (Anchor Text)</th><th class="p-3 sm:p-4">Target Backlink (Eksternal)</th><th class="p-3 sm:p-4">Target Internal (ASA)</th><th class="p-3 sm:p-4 text-center">Status Keselarasan</th></tr></thead>
+                            <tbody id="body-cross" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PAGINATION WRAPPER -->
+                <div class="mt-6 flex flex-col md:flex-row items-center justify-between bg-white p-4 rounded-2xl shadow-sm border border-slate-100 gap-4">
+                    <div class="text-center md:text-left w-full md:w-auto">
+                        <span id="paginationInfo" class="text-[11px] sm:text-sm text-slate-500 font-medium">Menampilkan 0 - 0 dari 0 data</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto justify-between sm:justify-end">
+                        <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-500 font-medium">
+                            Tampilkan:
+                            <select onchange="changeItemsPerPage(this.value)" class="p-1 sm:p-1.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50">
+                                <option value="10">10</option>
+                                <option value="20" selected>20</option>
+                                <option value="40">40</option>
+                            </select>
+                        </div>
+                        <div id="paginationControls" class="flex gap-1 overflow-x-auto hide-scrollbar"></div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL FORM DINAMIS (BEBAS BUG KOMENTAR) -->
+    <div id="dataModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-[110] flex items-end sm:items-center justify-center hidden transition-all duration-300">
+        <div class="bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-lg flex flex-col max-h-[90vh] sm:max-h-[85vh] overflow-hidden">
+            <div class="bg-gradient-to-r from-emerald-800 to-teal-700 text-white px-5 py-4 flex items-center justify-between shrink-0">
+                <h4 id="modalTitle" class="font-bold text-sm sm:text-base">Kelola Data</h4>
+                <button type="button" onclick="closeModal()" class="text-white/80 hover:text-white bg-white/10 h-8 w-8 rounded-full flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <form id="dynamicForm" onsubmit="handleFormSubmit(event)" class="flex flex-col overflow-hidden h-full">
+                <div class="p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto hide-scrollbar flex-grow text-sm">
+                    <input type="hidden" id="formSheetName"><input type="hidden" id="formRowId">
+                    <div id="formFields" class="space-y-4"></div>
+                </div>
+                
+                <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end space-x-3 shrink-0 rounded-b-2xl">
+                    <button type="button" onclick="closeModal()" class="px-5 py-2.5 sm:py-2 border border-slate-300 rounded-xl text-slate-600 bg-white hover:bg-slate-50 font-semibold w-1/2 sm:w-auto text-sm">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 sm:py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition-all active:scale-95 w-1/2 sm:w-auto text-sm">Simpan Data</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // GLOBAL STATE VARIABLES
+        let rawData = { artikelInternal: [], backlinkOutbound: [], backlinkInbound: [], anchorAnalysis: [], internalLink: [], anchorInternal: [], crossAnalysis: [] };
+        let filteredDataState = { internal: [], outbound: [], inbound: [], anchor: [], intlink: [], anchorint: [], cross: [] };
+        let currentTab = 'internal';
+        let currentPage = { internal: 1, outbound: 1, inbound: 1, anchor: 1, intlink: 1, anchorint: 1, cross: 1 };
+        let itemsPerPage = 20;
+
+        function showToast(message, type = "success") {
+            const toast = document.getElementById('toastNotification');
+            const content = document.getElementById('toastContent');
+            const icon = document.getElementById('toastIcon');
+            const msg = document.getElementById('toastMessage');
+            msg.innerText = message;
+            toast.classList.remove('hidden');
+            if (type === "success") {
+                content.className = "flex items-center gap-3 bg-emerald-600 text-white px-5 py-3.5 rounded-xl shadow-2xl justify-center sm:justify-start";
+                icon.className = "fa-solid fa-circle-check text-xl";
+            } else {
+                content.className = "flex items-center gap-3 bg-rose-600 text-white px-5 py-3.5 rounded-xl shadow-2xl justify-center sm:justify-start";
+                icon.className = "fa-solid fa-circle-exclamation text-xl";
+            }
+            setTimeout(() => { toast.classList.remove('translate-y-20', 'opacity-0'); }, 10);
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                setTimeout(() => { toast.classList.add('hidden'); }, 300);
+            }, 3000);
+        }
+
+        function showError(msg) {
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('tabContent').classList.add('hidden');
+            document.getElementById('errorPanel').classList.remove('hidden');
+            document.getElementById('errorMessageText').innerText = msg;
+            showToast("Gagal terhubung ke server", "error");
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('asa_token');
+            const nama = localStorage.getItem('asa_nama');
+            if (token && nama) {
+                document.getElementById('authLayer').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                // document.getElementById('displayUserName') -> DIHAPUS agar tidak crash
+                switchTab('internal'); 
+                fetchDataFromGAS(); // Pastikan ini dipanggil
+            }
+        });
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const btn = document.getElementById('btnLoginSubmit');
+            const btnText = document.getElementById('btnSubmitText');
+            const errBox = document.getElementById('loginError');
+            btn.disabled = true; btnText.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Verifikasi...`; errBox.classList.add('hidden');
+            if (typeof google !== 'undefined') {
+                google.script.run
+                    .withSuccessHandler((res) => {
+                        if (res.success) {
+                            localStorage.setItem('asa_token', res.token); 
+                            localStorage.setItem('asa_nama', res.nama);
+                            document.getElementById('authLayer').classList.add('hidden'); 
+                            document.getElementById('mainApp').classList.remove('hidden'); 
+                            
+                            switchTab('internal'); 
+                            btn.disabled = false; 
+                            btnText.innerHTML = `Masuk Ke Sistem`; 
+                            document.getElementById('loginForm').reset();
+                            
+                            fetchDataFromGAS(); 
+                            showToast("Berhasil masuk ke sistem!");
+                        } else { btn.disabled = false; btnText.innerHTML = `Masuk Ke Sistem`; errBox.classList.remove('hidden'); }
+                    })
+                    .withFailureHandler((err) => { btn.disabled = false; btnText.innerHTML = `Masuk Ke Sistem`; errBox.innerText = "Error Koneksi Server!"; errBox.classList.remove('hidden'); })
+                    .verifyAdminLogin(user, pass);
+            }
+        }
+
+        function handleLogout() {
+            if(confirm('Keluar dari sistem?')) {
+                localStorage.removeItem('asa_token'); localStorage.removeItem('asa_nama');
+                document.getElementById('loginForm').reset(); document.getElementById('loginError').classList.add('hidden');
+                const btnText = document.getElementById('btnSubmitText'); const btn = document.getElementById('btnLoginSubmit');
+                btn.disabled = false; btnText.innerHTML = `Masuk Ke Sistem`;
+                document.getElementById('mainApp').classList.add('hidden'); document.getElementById('authLayer').classList.remove('hidden'); showToast("Anda telah keluar.", "success");
+            }
+        }
+
+        function togglePassword() {
+            const p = document.getElementById('password'); const i = document.getElementById('passIcon');
+            if (p.type === 'password') { p.type = 'text'; i.className = 'fa-solid fa-eye-slash'; } 
+            else { p.type = 'password'; i.className = 'fa-solid fa-eye'; }
+        }
+
+        function fetchDataFromGAS() {
+            setLoading(true);
+            document.getElementById('errorPanel').classList.add('hidden');
+            
+            // JARING PENGAMAN: Timer 15 Detik
+            const timeoutMonitor = setTimeout(() => {
+                showError("Waktu habis (Timeout). Google Sheets gagal merespon. Cek apakah ada ribuan baris kosong di Sheet Anda.");
+            }, 15000);
+
+            if (typeof google !== 'undefined') {
+                google.script.run
+                    .withSuccessHandler((res) => {
+                        clearTimeout(timeoutMonitor); // Matikan alarm kalau sukses
+                        try {
+                            if(res && res.success) {
+                                rawData = res;
+                                applyFilters(); // Filter dipanggil dulu
+                                setLoading(false); // Baru matikan loading
+                            } else { 
+                                showError("Format respon server tidak valid. Pastikan struktur Spreadsheet sudah benar."); 
+                            }
+                        } catch (e) {
+                            showError("Error Tampilan: " + e.message);
+                        }
+                    })
+                    .withFailureHandler((err) => { 
+                        clearTimeout(timeoutMonitor); // Matikan alarm kalau error
+                        showError("Terjadi error koneksi / server: " + err.message); 
+                    })
+                    .getAllDashboardData();
+            } else {
+                clearTimeout(timeoutMonitor);
+                setTimeout(() => { setLoading(false); applyFilters(); }, 1000);
+            }
+        }
+
+        function setLoading(status) {
+            document.getElementById('loading').classList.toggle('hidden', !status); document.getElementById('tabContent').classList.toggle('hidden', status);
+            if(status) document.getElementById('errorPanel').classList.add('hidden');
+        }
+
+        function switchTab(tabName) {
+            currentTab = tabName;
+            document.querySelectorAll('.border-b-2').forEach(btn => {
+                btn.classList.remove('border-emerald-600', 'text-emerald-700'); btn.classList.add('border-transparent', 'text-slate-500');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('border-transparent', 'text-slate-500');
+            document.getElementById(`tab-${tabName}`).classList.add('border-emerald-600', 'text-emerald-700');
+            document.querySelectorAll('.panel-section').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`panel-${tabName}`).classList.remove('hidden');
+            renderCurrentView();
+        }
+
+        function clearFilters() {
+            document.getElementById('globalSearch').value = ''; 
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const search = document.getElementById('globalSearch').value.toLowerCase();
+            const filterFn = (item, keys) => {
+                const textMatch = !search || keys.some(k => item[k] && item[k].toString().toLowerCase().includes(search));
+                return textMatch;
+            };
+            const sortByDateDesc = (a, b) => { if (!a.Tanggal) return 1; if (!b.Tanggal) return -1; return new Date(b.Tanggal) - new Date(a.Tanggal); };
+
+            filteredDataState.internal = (rawData.artikelInternal || []).filter(i => filterFn(i, ['Judul', 'URL', 'Keyword_Utama'])).sort(sortByDateDesc);
+            filteredDataState.outbound = (rawData.backlinkOutbound || []).filter(i => filterFn(i, ['URL_Artikel_ASA', 'URL_Target_Eksternal', 'Anchor_Text'])).sort(sortByDateDesc);
+            filteredDataState.inbound = (rawData.backlinkInbound || []).filter(i => filterFn(i, ['URL_Sumber_Eksternal', 'URL_Target_ASA', 'Anchor_Text'])).sort(sortByDateDesc);
+            filteredDataState.anchor = (rawData.anchorAnalysis || []).filter(i => !search || (i.Anchor_Text && i.Anchor_Text.toLowerCase().includes(search)));
+            filteredDataState.intlink = (rawData.internalLink || []).filter(i => filterFn(i, ['URL_Artikel_Asal', 'Target_Link_Internal', 'Anchor_Text'])).sort(sortByDateDesc);
+            filteredDataState.anchorint = (rawData.anchorInternal || []).filter(i => !search || (i.Anchor_Text && i.Anchor_Text.toLowerCase().includes(search)));
+            filteredDataState.cross = (rawData.crossAnalysis || []).filter(i => !search || (i.Anchor_Text && i.Anchor_Text.toLowerCase().includes(search)));
+            
+            currentPage = { internal: 1, outbound: 1, inbound: 1, anchor: 1, intlink: 1, anchorint: 1, cross: 1 };
+            renderCurrentView();
+        }
+
+        function changeItemsPerPage(val) { itemsPerPage = parseInt(val); currentPage = { internal: 1, outbound: 1, inbound: 1, anchor: 1, intlink: 1, anchorint: 1, cross: 1 }; renderCurrentView(); }
+        function changePage(page) { currentPage[currentTab] = page; renderCurrentView(); }
+
+        function renderCurrentView() {
+            const data = filteredDataState[currentTab] || [];
+            const totalItems = data.length;
+            const startIdx = (currentPage[currentTab] - 1) * itemsPerPage;
+            const paginatedData = data.slice(startIdx, startIdx + itemsPerPage);
+
+            if (currentTab === 'internal') renderInternalTable(paginatedData);
+            if (currentTab === 'outbound') renderOutboundTable(paginatedData);
+            if (currentTab === 'inbound') renderInboundTable(paginatedData);
+            if (currentTab === 'anchor') renderAnchorTable(paginatedData);
+            if (currentTab === 'intlink') renderIntLinkTable(paginatedData);
+            if (currentTab === 'anchorint') renderAnchorIntTable(paginatedData);
+            if (currentTab === 'cross') renderCrossTable(paginatedData); 
+
+            renderPaginationControls(totalItems);
+        }
+
+        function renderPaginationControls(totalItems) {
+            const container = document.getElementById('paginationControls'); const info = document.getElementById('paginationInfo');
+            if (totalItems === 0) { container.innerHTML = ''; info.innerText = 'Tidak ada data'; return; }
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            let html = ''; let current = currentPage[currentTab];
+            html += `<button onclick="changePage(${current - 1})" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:opacity-30 transition flex-shrink-0" ${current === 1 ? 'disabled' : ''}><i class="fa-solid fa-chevron-left"></i></button>`;
+            let startP = Math.max(1, current - 2); let endP = Math.min(totalPages, current + 2);
+            if (startP > 1) { html += `<button onclick="changePage(1)" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 transition flex-shrink-0">1</button>`; if (startP > 2) html += `<span class="px-1 text-slate-400 flex items-end">...</span>`; }
+            for (let i = startP; i <= endP; i++) { if (i === current) { html += `<button class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-emerald-600 border border-emerald-600 text-white font-bold shadow-sm flex-shrink-0">${i}</button>`; } else { html += `<button onclick="changePage(${i})" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 transition flex-shrink-0">${i}</button>`; } }
+            if (endP < totalPages) { if (endP < totalPages - 1) html += `<span class="px-1 text-slate-400 flex items-end">...</span>`; html += `<button onclick="changePage(${totalPages})" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 transition flex-shrink-0">${totalPages}</button>`; }
+            html += `<button onclick="changePage(${current + 1})" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:opacity-30 transition flex-shrink-0" ${current === totalPages ? 'disabled' : ''}><i class="fa-solid fa-chevron-right"></i></button>`;
+            container.innerHTML = html;
+            const displayStart = (current - 1) * itemsPerPage + 1; const displayEnd = Math.min(current * itemsPerPage, totalItems);
+            info.innerText = `Menampilkan ${displayStart} - ${displayEnd} dari ${totalItems}`;
+        }
+
+        function formatTanggal(tglStr) {
+            if (!tglStr) return '-'; const date = new Date(tglStr);
+            if (isNaN(date.getTime())) return tglStr; 
+            return `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear().toString().slice(-2)}`;
+        }
+
+        function renderInternalTable(data) {
+            const tbody = document.getElementById('body-internal');
+            tbody.innerHTML = data.length === 0 ? `<tr><td colspan="6" class="p-6 text-center text-slate-400">Data kosong.</td></tr>` : '';
+            data.forEach(item => {
+                let stat = item.Status || (item.URL && item.URL !== "-" ? "Published (Sudah Tayang)" : "Draft (Rencana Konten)");
+                let statBadge = stat.includes('Published') || stat === 'Published'
+                    ? `<span class="bg-emerald-100 text-emerald-800 text-[9px] sm:text-[10px] px-2 py-1 rounded-md font-bold border border-emerald-200 flex items-center w-max"><i class="fa-solid fa-check mr-1"></i> Published</span>` 
+                    : `<span class="bg-amber-100 text-amber-800 text-[9px] sm:text-[10px] px-2 py-1 rounded-md font-bold border border-amber-200 flex items-center w-max"><i class="fa-solid fa-pen mr-1"></i> Draft</span>`;
+                
+                let urlDisplay = stat.includes('Draft') || item.URL === "-" 
+                    ? `<span class="text-slate-400 italic text-[10px] sm:text-xs">Menunggu Publish...</span>` 
+                    : `<a href="${item.URL}" target="_blank" class="text-blue-600 truncate max-w-[150px] sm:max-w-[200px] inline-block hover:underline font-medium">${item.URL}</a>`;
+
+                tbody.innerHTML += `
+                <tr>
+                    <td class="p-3 sm:p-4 font-medium whitespace-nowrap">${formatTanggal(item.Tanggal)}</td>
+                    <td class="p-3 sm:p-4 font-bold text-slate-700 min-w-[150px]">${item.Judul}</td>
+                    <td class="p-3 sm:p-4"><span class="bg-slate-100 text-slate-700 font-semibold px-2 py-1 rounded-md text-[10px] sm:text-xs border inline-block break-all">${item.Keyword_Utama}</span></td>
+                    <td class="p-3 sm:p-4">${urlDisplay}</td>
+                    <td class="p-3 sm:p-4 whitespace-nowrap">${statBadge}</td>
+                    <td class="p-3 sm:p-4 text-right space-x-1 whitespace-nowrap">
+                        <button onclick="editRow('Artikel_Internal', '${item.ID}')" class="text-slate-500 hover:text-emerald-700 p-2 sm:p-1.5 bg-slate-50 sm:bg-transparent hover:bg-emerald-50 rounded-lg transition"><i class="fa-solid fa-pen-to-square"></i></button>
+                        <button onclick="deleteRow('Artikel_Internal', '${item.ID}')" class="text-rose-600 hover:text-rose-800 p-2 sm:p-1.5 bg-rose-50 sm:bg-transparent hover:bg-rose-100 rounded-lg transition"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        function renderCrossTable(data) {
+            const tbody = document.getElementById('body-cross');
+            tbody.innerHTML = data.length === 0 ? `<tr><td colspan="4" class="p-6 text-center text-slate-400">Belum ada Anchor Text yang digunakan bersamaan di Eksternal & Internal.</td></tr>` : '';
+            data.forEach(item => {
+                let alertBadge = item.Status_Alert === 'Sinyal Ganda' 
+                    ? `<span class="bg-rose-100 text-rose-800 text-[10px] sm:text-[11px] px-2.5 py-1 rounded-md font-bold border border-rose-200 shadow-sm flex flex-col items-center justify-center gap-1 w-max mx-auto"><div class="flex items-center gap-1.5"><i class="fa-solid fa-triangle-exclamation"></i> Sinyal Ganda</div><span class="text-[9px] font-medium opacity-80">Google akan bingung</span></span>`
+                    : `<span class="bg-emerald-100 text-emerald-800 text-[10px] sm:text-[11px] px-2.5 py-1 rounded-md font-bold border border-emerald-200 shadow-sm flex flex-col items-center justify-center gap-1 w-max mx-auto"><div class="flex items-center gap-1.5"><i class="fa-solid fa-check"></i> Sinyal Sinkron</div></span>`;
+                
+                let styleExt = item.Target_Eksternal.replace(/<br>/g, '</div><div class="truncate max-w-[200px] text-xs text-blue-600 mb-1">');
+                let styleInt = item.Target_Internal.replace(/<br>/g, '</div><div class="truncate max-w-[200px] text-xs text-indigo-600 mb-1">');
+                
+                tbody.innerHTML += `<tr><td class="p-3 sm:p-4"><span class="bg-amber-50 text-amber-900 font-mono text-[11px] sm:text-xs px-2 py-1.5 border border-amber-200 rounded-md font-bold whitespace-nowrap">${item.Anchor_Text}</span></td><td class="p-3 sm:p-4 font-medium"><div class="truncate max-w-[200px] text-xs text-blue-600 mb-1">${styleExt}</div></td><td class="p-3 sm:p-4 font-medium"><div class="truncate max-w-[200px] text-xs text-indigo-600 mb-1">${styleInt}</div></td><td class="p-3 sm:p-4 whitespace-nowrap">${alertBadge}</td></tr>`;
+            });
+        }
+
+        function renderOutboundTable(data) {
+            const tbody = document.getElementById('body-outbound'); tbody.innerHTML = data.length === 0 ? `<tr><td colspan="6" class="p-6 text-center text-slate-400">Data kosong.</td></tr>` : '';
+            data.forEach(item => { const badge = getBacklinkTypeBadge(item.Tipe); tbody.innerHTML += `<tr><td class="p-3 sm:p-4 font-medium whitespace-nowrap">${formatTanggal(item.Tanggal)}</td><td class="p-3 sm:p-4 text-slate-600 truncate max-w-[150px] sm:max-w-[200px] inline-block"><a href="${item.URL_Artikel_ASA}" target="_blank">${item.URL_Artikel_ASA}</a></td><td class="p-3 sm:p-4 text-blue-600 truncate max-w-[150px] sm:max-w-[200px]"><a href="${item.URL_Target_Eksternal}" target="_blank">${item.URL_Target_Eksternal}</a></td><td class="p-3 sm:p-4 font-semibold">${item.Anchor_Text}</td><td class="p-3 sm:p-4 whitespace-nowrap">${badge}</td><td class="p-3 sm:p-4 text-right space-x-1 whitespace-nowrap"><button onclick="editRow('Backlink_Outbound', '${item.ID}')" class="text-slate-500 hover:text-emerald-700 p-2"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteRow('Backlink_Outbound', '${item.ID}')" class="text-rose-600 hover:text-rose-800 p-2"><i class="fa-solid fa-trash"></i></button></td></tr>`; });
+        }
+        function getBacklinkTypeBadge(type) {
+            let colors = "bg-slate-50 text-slate-600 border-slate-200";
+            if (type === "Guest Post") colors = "bg-emerald-50 text-emerald-700 border-emerald-200"; else if (type === "Content Placement") colors = "bg-indigo-50 text-indigo-700 border-indigo-200"; else if (type === "Backlink Exchange") colors = "bg-purple-50 text-purple-700 border-purple-200"; else if (type === "Profile Backlink") colors = "bg-amber-50 text-amber-700 border-amber-200"; else if (type === "PBN (Private Blog Network)") colors = "bg-rose-50 text-rose-700 border-rose-200";
+            return `<span class="${colors} text-[9px] sm:text-[10px] px-2 py-1 rounded-md font-bold border inline-block">${type || 'Unspecified'}</span>`;
+        }
+        function renderInboundTable(data) {
+            const tbody = document.getElementById('body-inbound'); tbody.innerHTML = data.length === 0 ? `<tr><td colspan="9" class="p-6 text-center text-slate-400">Data kosong.</td></tr>` : '';
+            data.forEach(item => {
+                let statusBadge = item.Status === 'Aktif' ? `<span class="bg-emerald-100 text-emerald-800 text-[9px] sm:text-[10px] px-2 py-0.5 rounded font-bold border border-emerald-200">Aktif</span>` : (item.Status === 'Hilang' ? `<span class="bg-rose-100 text-rose-800 text-[9px] sm:text-[10px] px-2 py-0.5 rounded font-bold border border-rose-200">Hilang</span>` : `<span class="bg-amber-100 text-amber-800 text-[9px] sm:text-[10px] px-2 py-0.5 rounded font-bold border border-amber-200">${item.Status}</span>`);
+                let spam = parseInt(item.Spam_Score) || 0; let sColor = spam > 30 ? "bg-rose-50 text-rose-700 border-rose-200" : (spam > 10 ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-emerald-50 text-emerald-700 border-emerald-200");
+                tbody.innerHTML += `<tr><td class="p-3 sm:p-4 font-medium whitespace-nowrap">${formatTanggal(item.Tanggal)}</td><td class="p-3 sm:p-4 text-blue-600 truncate max-w-[120px] sm:max-w-[150px]"><a href="${item.URL_Sumber_Eksternal}" target="_blank">${item.URL_Sumber_Eksternal}</a></td><td class="p-3 sm:p-4 text-slate-600 truncate max-w-[120px] sm:max-w-[150px]"><a href="${item.URL_Target_ASA}" target="_blank">${item.URL_Target_ASA}</a></td><td class="p-3 sm:p-4 font-bold min-w-[100px]">${item.Anchor_Text}</td><td class="p-3 sm:p-4 text-center font-bold">${item.DA || '-'}</td><td class="p-3 sm:p-4 text-center font-bold">${item.PA || '-'}</td><td class="p-3 sm:p-4 text-center"><span class="${sColor} border text-[10px] sm:text-xs px-1.5 py-1 rounded-md font-mono font-bold">${spam}%</span></td><td class="p-3 sm:p-4 flex flex-col gap-1 items-start whitespace-nowrap">${getBacklinkTypeBadge(item.Tipe)}${statusBadge}</td><td class="p-3 sm:p-4 text-right space-x-1 whitespace-nowrap"><button onclick="triggerLiveCheck('${item.ID}', this)" title="Cek Live" class="text-emerald-600 hover:text-emerald-800 p-2"><i class="fa-solid fa-bolt"></i></button><button onclick="editRow('Backlink_Inbound', '${item.ID}')" class="text-slate-500 hover:text-emerald-700 p-2"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteRow('Backlink_Inbound', '${item.ID}')" class="text-rose-600 hover:text-rose-800 p-2"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+            });
+        }
+        function renderAnchorTable(data) {
+            const tbody = document.getElementById('body-anchor'); tbody.innerHTML = data.length === 0 ? `<tr><td colspan="5" class="p-6 text-center text-slate-400">Data kosong.</td></tr>` : '';
+            data.forEach(item => {
+                let alertBadge = item.Variasi_Target > 1 ? `<span class="bg-rose-100 text-rose-800 text-[10px] sm:text-[11px] px-2 sm:px-2.5 py-1 rounded-md font-bold border border-rose-200 shadow-sm flex items-center justify-center gap-1.5 w-max mx-auto"><i class="fa-solid fa-triangle-exclamation"></i> Awas Kanibal</span>` : `<span class="bg-emerald-100 text-emerald-800 text-[10px] sm:text-[11px] px-2 sm:px-2.5 py-1 rounded-md font-bold border border-emerald-200 shadow-sm flex items-center justify-center gap-1.5 w-max mx-auto"><i class="fa-solid fa-check"></i> Aman</span>`;
+                tbody.innerHTML += `<tr><td class="p-3 sm:p-4"><span class="bg-slate-100 text-slate-800 font-mono text-[11px] sm:text-xs px-2 py-1.5 border rounded-md font-bold whitespace-nowrap">${item.Anchor_Text}</span></td><td class="p-3 sm:p-4 text-center font-bold text-sm sm:text-base">${item.Total_Penggunaan}x</td><td class="p-3 sm:p-4 text-center text-emerald-600 font-bold whitespace-nowrap">${item.Total_Aktif} Aktif</td><td class="p-3 sm:p-4 text-center text-slate-500 font-medium whitespace-nowrap">${item.Variasi_Target} Target Beda</td><td class="p-3 sm:p-4 whitespace-nowrap">${alertBadge}</td></tr>`;
+            });
+        }
+        function renderIntLinkTable(data) {
+            const tbody = document.getElementById('body-intlink'); tbody.innerHTML = data.length === 0 ? `<tr><td colspan="5" class="p-6 text-center text-slate-400">Data kosong.</td></tr>` : '';
+            data.forEach(item => { tbody.innerHTML += `<tr><td class="p-3 sm:p-4 font-medium whitespace-nowrap">${formatTanggal(item.Tanggal)}</td><td class="p-3 sm:p-4 text-slate-500 text-xs truncate max-w-[120px] sm:max-w-[150px]"><a href="${item.URL_Artikel_Asal}" target="_blank">${item.URL_Artikel_Asal}</a></td><td class="p-3 sm:p-4 text-blue-600 font-semibold truncate max-w-[150px] sm:max-w-[200px]"><a href="${item.Target_Link_Internal}" target="_blank">${item.Target_Link_Internal}</a></td><td class="p-3 sm:p-4 font-bold text-slate-700 min-w-[100px]">${item.Anchor_Text}</td><td class="p-3 sm:p-4 text-right space-x-1 whitespace-nowrap"><button onclick="editRow('Internal_Link', '${item.ID}')" class="text-slate-500 hover:text-emerald-700 p-2"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteRow('Internal_Link', '${item.ID}')" class="text-rose-600 hover:text-rose-800 p-2"><i class="fa-solid fa-trash"></i></button></td></tr>`; });
+        }
+        function renderAnchorIntTable(data) {
+            const tbody = document.getElementById('body-anchorint'); tbody.innerHTML = data.length === 0 ? `<tr><td colspan="4" class="p-6 text-center text-slate-400">Data kosong.</td></tr>` : '';
+            data.forEach(item => {
+                let alertBadge = item.Variasi_Target > 1 ? `<span class="bg-rose-100 text-rose-800 text-[10px] sm:text-[11px] px-2.5 py-1 rounded-md font-bold border border-rose-200 shadow-sm flex items-center justify-center gap-1.5 w-max mx-auto"><i class="fa-solid fa-triangle-exclamation"></i> Awas Kanibal</span>` : `<span class="bg-emerald-100 text-emerald-800 text-[10px] sm:text-[11px] px-2.5 py-1 rounded-md font-bold border border-emerald-200 shadow-sm flex items-center justify-center gap-1.5 w-max mx-auto"><i class="fa-solid fa-check"></i> Aman</span>`;
+                tbody.innerHTML += `<tr><td class="p-3 sm:p-4"><span class="bg-indigo-50 text-indigo-800 font-mono text-[11px] sm:text-xs px-2 py-1.5 border border-indigo-100 rounded-md font-bold whitespace-nowrap">${item.Anchor_Text}</span></td><td class="p-3 sm:p-4 text-center font-bold text-sm sm:text-base">${item.Total_Penggunaan}x</td><td class="p-3 sm:p-4 text-center text-slate-500 font-medium whitespace-nowrap">${item.Variasi_Target} Hal. Tujuan</td><td class="p-3 sm:p-4 whitespace-nowrap">${alertBadge}</td></tr>`;
+            });
+        }
+        function triggerLiveCheck(id, btn) {
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i>`;
+            if (typeof google !== 'undefined') { google.script.run.withSuccessHandler(res => { rawData = res; applyFilters(); showToast("Status Backlink Diperbarui!"); }).withFailureHandler(err => { showError("Gagal Live Check: " + err.message); applyFilters(); }).checkInboundLinkLive(id); }
+        }
+
+        function toggleStatusFields() {
+            const status = document.getElementById('input-Status').value;
+            const containerURL = document.getElementById('urlFieldsContainer');
+            const urlInput = document.getElementById('input-URL');
+            const outContainer = document.getElementById('outboundSectionWrapper');
+            
+            // JIKA DRAFT, hapus "required" agar tidak nyangkut saat disimpan
+            if (status.includes('Draft')) {
+                containerURL.classList.add('hidden'); 
+                urlInput.removeAttribute('required'); 
+                urlInput.value = '';
+                
+                if(outContainer) outContainer.classList.add('hidden');
+                document.getElementById('input-Has_Backlink').value = 'Tidak'; 
+                toggleOutboundFields();
+            } else {
+                containerURL.classList.remove('hidden'); 
+                urlInput.setAttribute('required', 'true');
+                if(outContainer) outContainer.classList.remove('hidden');
+            }
+        }
+
+        function toggleOutboundFields() {
+            const val = document.getElementById('input-Has_Backlink').value;
+            const container = document.getElementById('outboundFieldsContainer');
+            const inputExt = document.getElementById('input-URL_Target_Eksternal');
+            const inputAnchor = document.getElementById('input-Anchor_Text_Outbound');
+            
+            if (val === 'Ada') {
+                container.classList.remove('hidden');
+                if(inputExt) inputExt.setAttribute('required', 'true');
+                if(inputAnchor) inputAnchor.setAttribute('required', 'true');
+            } else {
+                container.classList.add('hidden');
+                if(inputExt) { inputExt.removeAttribute('required'); inputExt.value = ''; }
+                if(inputAnchor) { inputAnchor.removeAttribute('required'); inputAnchor.value = ''; }
+            }
+        }
+
+        function addInternalLinkField() {
+            const container = document.getElementById('internalLinksContainer');
+            const id = Date.now();
+            const html = `
+                <div id="il-${id}" class="flex flex-col sm:flex-row gap-3 items-end bg-slate-50 p-4 sm:p-3 rounded-xl border border-slate-200 mt-2 animate-fade">
+                    <div class="w-full">
+                        <label class="block text-[10px] font-bold text-slate-500 mb-1.5 sm:mb-1">Target Link Internal (URL)</label>
+                        <input type="url" class="il-target w-full p-2.5 sm:p-2 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-500 text-xs bg-white" placeholder="www..." required>
+                    </div>
+                    <div class="w-full">
+                        <label class="block text-[10px] font-bold text-slate-500 mb-1.5 sm:mb-1">Anchor Text</label>
+                        <input type="text" class="il-anchor w-full p-2.5 sm:p-2 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-500 text-xs bg-white" placeholder="Kata yg diklik" required>
+                    </div>
+                    <button type="button" onclick="document.getElementById('il-${id}').remove()" class="w-full sm:w-auto p-2.5 sm:p-2 mb-0.5 bg-rose-100 text-rose-600 rounded-lg hover:bg-rose-200 transition font-bold text-xs" title="Hapus baris"><i class="fa-solid fa-trash sm:mr-0 mr-1.5"></i> <span class="sm:hidden">Hapus Baris</span></button>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', html);
+        }
+
+        function openModal(sheetName, id = null) {
+            document.getElementById('formSheetName').value = sheetName;
+            document.getElementById('formRowId').value = id || '';
+            document.getElementById('modalTitle').innerText = (id ? 'Ubah Data - ' : 'Tambah Data - ') + sheetName.replace('_', ' ');
+            
+            let html = `<div><label class="block text-xs font-bold text-slate-500 mb-1">Tanggal</label><input type="date" id="input-Tanggal" required class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500"></div>`;
+            let activeData = id ? (sheetName==='Artikel_Internal'?rawData.artikelInternal:(sheetName==='Internal_Link'?rawData.internalLink:(sheetName==='Backlink_Outbound'?rawData.backlinkOutbound:rawData.backlinkInbound))).find(x => x.ID == id) : null;
+
+            if (sheetName === 'Artikel_Internal') {
+                html += `
+                    <div class="mt-3">
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Status Artikel</label>
+                        <select id="input-Status" onchange="toggleStatusFields()" required class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50 font-bold text-slate-700">
+                            <option value="Published (Sudah Tayang)">Published (Sudah Tayang)</option>
+                            <option value="Draft (Rencana Konten)">Draft (Rencana Konten)</option>
+                        </select>
+                    </div>
+                    <div class="mt-3">
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Judul Artikel</label>
+                        <input type="text" id="input-Judul" required class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div class="mt-3">
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Keyword Utama</label>
+                        <input type="text" id="input-Keyword_Utama" required class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    
+                    <div id="urlFieldsContainer" class="mt-3 transition-all duration-300">
+                        <label class="block text-xs font-bold text-slate-500 mb-1">URL Artikel</label>
+                        <input type="url" id="input-URL" required class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500" placeholder="www...">
+                    </div>
+                    
+                    <div id="internalSectionWrapper" class="pt-4 border-t border-slate-200 mt-4 transition-all duration-300">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-2">
+                            <label class="block text-xs font-bold text-indigo-700"><i class="fa-solid fa-link mr-1"></i> Sisipkan Internal Link?</label>
+                            <button type="button" onclick="addInternalLinkField()" class="text-[10px] sm:text-[11px] bg-indigo-100 text-indigo-700 px-3 py-2 sm:py-1.5 rounded-lg font-bold hover:bg-indigo-200 transition shadow-sm w-full sm:w-auto"><i class="fa-solid fa-plus mr-1"></i> Tambah Baris Internal</button>
+                        </div>
+                        <div id="internalLinksContainer" class="space-y-2 max-h-48 overflow-y-auto pr-1 hide-scrollbar"></div>
+                    </div>
+
+                    <div id="outboundSectionWrapper" class="pt-4 border-t border-slate-200 mt-4 transition-all duration-300">
+                        <label class="block text-xs font-bold text-emerald-700 mb-2"><i class="fa-solid fa-right-from-bracket mr-1"></i> Ada Backlink Keluar (Outbound)?</label>
+                        <select id="input-Has_Backlink" onchange="toggleOutboundFields()" class="w-full p-3 sm:p-2.5 border border-emerald-300 bg-emerald-50 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 font-bold text-emerald-800 text-sm">
+                            <option value="Tidak">Tidak ada link keluar</option>
+                            <option value="Ada">Ya, ada link keluar ke web lain</option>
+                        </select>
+                        
+                        <div id="outboundFieldsContainer" class="hidden p-4 sm:p-5 bg-emerald-50/50 border border-emerald-200 rounded-xl mt-3 shadow-inner space-y-3 sm:space-y-4">
+                            <div class="flex items-start gap-2 sm:gap-3 bg-white p-3 sm:p-3.5 rounded-xl border border-emerald-100 shadow-sm w-full">
+                                <i class="fa-solid fa-circle-info text-emerald-500 mt-0.5 text-sm"></i>
+                                <p class="text-[10px] sm:text-xs text-emerald-700 mb-0 leading-relaxed italic">URL Sumber otomatis menggunakan <b>URL Artikel</b> yang Anda input.</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wide mb-1.5">URL Target Eksternal</label>
+                                <input type="url" id="input-URL_Target_Eksternal" class="w-full p-2.5 border border-slate-300 bg-white rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 text-sm sm:text-xs" placeholder="www...">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wide mb-1.5">Anchor Text Outbound</label>
+                                <input type="text" id="input-Anchor_Text_Outbound" class="w-full p-2.5 border border-slate-300 bg-white rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 text-sm sm:text-xs" placeholder="Kata yang diklik">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wide mb-1.5">Tipe Backlink</label>
+                                <select id="input-Tipe_Outbound" class="w-full p-2.5 border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-emerald-500 text-sm sm:text-xs">
+                                    <option value="Guest Post">Guest Post</option>
+                                    <option value="Content Placement">Content Placement</option>
+                                    <option value="Backlink Exchange">Backlink Exchange</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (sheetName === 'Internal_Link') {
+                html += `<div class="mt-3"><label class="block text-xs font-bold text-slate-500 mb-1">URL Artikel Asal</label><input type="url" id="input-URL_Artikel_Asal" required class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500"></div><div class="mt-3"><label class="block text-xs font-bold text-slate-500 mb-1">Target Link Internal</label><input type="url" id="input-Target_Link_Internal" required class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500"></div><div class="mt-3"><label class="block text-xs font-bold text-slate-500 mb-1">Anchor Text</label><input type="text" id="input-Anchor_Text" required class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500"></div>`;
+            } else if (sheetName === 'Backlink_Outbound') {
+                html += `<div class="mt-3"><label class="block text-xs font-bold text-slate-500 mb-1">URL ASA (Sumber)</label><input type="url" id="input-URL_Artikel_ASA" required class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500"></div><div class="mt-3"><label class="block text-xs font-bold text-slate-500 mb-1">URL Target Eksternal</label><input type="url" id="input-URL_Target_Eksternal" required class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500"></div><div class="mt-3"><label class="block text-xs font-bold text-slate-500 mb-1">Anchor Text</label><input type="text" id="input-Anchor_Text" required class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500"></div><div class="mt-3"><label class="block text-xs font-bold text-slate-500 mb-1">Tipe Backlink</label><select id="input-Tipe" class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-emerald-500"><option value="Guest Post">Guest Post</option><option value="Content Placement">Content Placement</option><option value="Backlink Exchange">Backlink Exchange</option><option value="Profile Backlink">Profile Backlink</option><option value="PBN (Private Blog Network)">PBN</option><option value="Lainnya">Lainnya</option></select></div>`;
+            } else if (sheetName === 'Backlink_Inbound') {
+                html += `<div class="mt-3"><label class="block text-xs font-bold text-slate-500 mb-1">URL Sumber Eksternal</label><input type="url" id="input-URL_Sumber_Eksternal" required class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500"></div><div class="mt-3"><label class="block text-xs font-bold text-slate-500 mb-1">URL Target ASA</label><input type="url" id="input-URL_Target_ASA" required class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500"></div><div class="mt-3"><label class="block text-xs font-bold text-slate-500 mb-1">Anchor Text</label><input type="text" id="input-Anchor_Text" required class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500"></div><div class="grid grid-cols-3 gap-2 mt-3"><div><label class="block text-[10px] sm:text-xs font-bold text-slate-500 mb-1">DA</label><input type="number" id="input-DA" class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl"></div><div><label class="block text-[10px] sm:text-xs font-bold text-slate-500 mb-1">PA</label><input type="number" id="input-PA" class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl"></div><div><label class="block text-[10px] sm:text-xs font-bold text-slate-500 mb-1">Spam (%)</label><input type="number" id="input-Spam_Score" class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl"></div></div><div class="mt-3"><label class="block text-xs font-bold text-slate-500 mb-1">Tipe Backlink</label><select id="input-Tipe" class="w-full p-2.5 sm:p-2 border border-slate-300 rounded-xl bg-white"><option value="Guest Post">Guest Post</option><option value="Content Placement">Content Placement</option><option value="Backlink Exchange">Backlink Exchange</option><option value="Profile Backlink">Profile Backlink</option><option value="PBN (Private Blog Network)">PBN</option><option value="Lainnya">Lainnya</option></select></div>`;
+            }
+
+            document.getElementById('formFields').innerHTML = html;
+            document.getElementById('dataModal').classList.remove('hidden');
+
+            if (activeData) {
+                Object.keys(activeData).forEach(k => { if(document.getElementById(`input-${k}`)) document.getElementById(`input-${k}`).value = activeData[k]; });
+                if (sheetName === 'Artikel_Internal') {
+                    toggleStatusFields();
+                    if(document.getElementById('input-Status').value.includes('Draft')) {
+                        document.getElementById('input-URL').value = '';
+                    }
+                }
+            } else {
+                document.getElementById('input-Tanggal').value = new Date().toISOString().split('T')[0];
+                if (sheetName === 'Artikel_Internal') toggleStatusFields();
+            }
+        }
+
+        function closeModal() { document.getElementById('dataModal').classList.add('hidden'); }
+        function editRow(sheet, id) { openModal(sheet, id); }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const sheet = document.getElementById('formSheetName').value;
+            const rowId = document.getElementById('formRowId').value;
+            
+            if (sheet === 'Artikel_Internal') {
+                const status = document.getElementById('input-Status').value;
+                const hasBacklink = document.getElementById('input-Has_Backlink').value;
+                const tanggal = document.getElementById('input-Tanggal').value;
+                
+                // Kalau DRAFT, paksa URL jadi "-"
+                const urlArtikel = status.includes('Draft') ? "-" : document.getElementById('input-URL').value;
+                
+                const artikelPayload = {
+                    ID: rowId || "",
+                    Tanggal: tanggal,
+                    Judul: document.getElementById('input-Judul').value,
+                    URL: urlArtikel,
+                    Keyword_Utama: document.getElementById('input-Keyword_Utama').value,
+                    Status: status
+                };
+
+                // Tetap ambil data link internal terlepas status awalnya apa (berguna pas pindah Draft -> Publish)
+                let internalLinksPayload = [];
+                document.querySelectorAll('#internalLinksContainer > div').forEach(row => {
+                    const target = row.querySelector('.il-target').value;
+                    const anchor = row.querySelector('.il-anchor').value;
+                    if(target && anchor) {
+                        internalLinksPayload.push({
+                            ID: "", Tanggal: tanggal, URL_Artikel_Asal: urlArtikel, Target_Link_Internal: target, Anchor_Text: anchor
+                        });
+                    }
+                });
+
+                setLoading(true);
+                closeModal();
+
+                if (hasBacklink === 'Ada' && !status.includes('Draft')) {
+                    const outboundPayload = {
+                        ID: "", Tanggal: tanggal, URL_Artikel_ASA: urlArtikel,
+                        URL_Target_Eksternal: document.getElementById('input-URL_Target_Eksternal').value,
+                        Anchor_Text: document.getElementById('input-Anchor_Text_Outbound').value,
+                        Tipe: document.getElementById('input-Tipe_Outbound').value
+                    };
+                    
+                    if (typeof google !== 'undefined') {
+                        google.script.run.withSuccessHandler(res => { rawData = res; setLoading(false); applyFilters(); showToast("Data Lengkap disimpan!"); }).withFailureHandler(err => { showError(err.message); }).saveArtikelLengkap(artikelPayload, internalLinksPayload, outboundPayload);
+                    }
+                } else {
+                    if (typeof google !== 'undefined') {
+                        google.script.run.withSuccessHandler(res => { rawData = res; setLoading(false); applyFilters(); showToast("Data Artikel disimpan!"); }).withFailureHandler(err => { showError(err.message); }).saveArtikelLengkap(artikelPayload, internalLinksPayload, null);
+                    }
+                }
+            } else {
+                const payload = { ID: rowId || "" };
+                document.getElementById('formFields').querySelectorAll('input, select').forEach(el => {
+                    if (el.id !== 'input-Has_Backlink' && el.id !== 'input-Anchor_Text_Outbound' && el.id !== 'input-Tipe_Outbound' && el.id !== 'input-URL_Target_Eksternal') {
+                        payload[el.id.replace('input-', '')] = el.value;
+                    }
+                });
+                executeSingleSave(sheet, payload);
+            }
+        }
+
+        function executeSingleSave(sheet, payload) {
+            setLoading(true); closeModal();
+            if (typeof google !== 'undefined') {
+                google.script.run
+                    .withSuccessHandler(res => { rawData = res; setLoading(false); applyFilters(); showToast("Data berhasil disimpan!"); })
+                    .withFailureHandler(err => { showError(err.message); }).saveData(sheet, payload);
+            }
+        }
+
+        function deleteRow(sheet, id) {
+            if (confirm("Hapus data secara permanen?")) {
+                setLoading(true);
+                if (typeof google !== 'undefined') {
+                    google.script.run
+                        .withSuccessHandler(res => { rawData = res; setLoading(false); applyFilters(); showToast("Data berhasil dihapus!"); })
+                        .withFailureHandler(err => { showError(err.message); }).deleteData(sheet, id);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
